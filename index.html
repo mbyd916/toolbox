@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<title>在线工具箱</title>
+<style>
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial;margin:40px;background:#f7f7f7}
+  textarea{width:100%;height:160px;font-family:Consolas,monospace}
+  button{margin:6px 0;padding:6px 16px}
+  h2{margin-top:40px}
+</style>
+</head>
+<body>
+  <h1>🧰 在线工具箱</h1>
+
+  <!-- JSON 区域 -->
+  <h2>JSON 格式化 / 压缩 / 校验</h2>
+  <textarea id="jsonInput" placeholder="粘贴 JSON 字符串..."></textarea><br/>
+  <button onclick="formatJSON()">格式化</button>
+  <button onclick="minifyJSON()">压缩</button>
+  <button onclick="validateJSON()">校验</button>
+  <textarea id="jsonOutput" placeholder="结果..." readonly></textarea>
+
+  <!-- 时间戳区域 -->
+  <h2>时间戳 ⇄ 日期</h2>
+  <input id="tsInput" type="number" placeholder="秒 / 毫秒时间戳"/>
+  <button onclick="tsToDate()">转日期</button>
+  <input id="dateInput" type="datetime-local"/>
+  <button onclick="dateToTs()">转时间戳</button>
+
+<script>
+/* ---------- JSON ---------- */
+function formatJSON()  { try { jsonOutput.value = JSON.stringify(JSON.parse(jsonInput.value), null, 2); } catch(e) { alert(e); } }
+function minifyJSON()  { try { jsonOutput.value = JSON.stringify(JSON.parse(jsonInput.value)); } catch(e) { alert(e); } }
+function validateJSON(){ try { JSON.parse(jsonInput.value); alert('✅ JSON 合法'); } catch(e) { alert('❌ 错误：' + e); } }
+
+/* ---------- 时间戳 ---------- */
+function tsToDate(){
+  const ts = +tsInput.value;
+  if(!ts) return alert('请输入时间戳');
+  // 自动判断秒 / 毫秒
+  const date = new Date(ts > 1e10 ? ts : ts*1000);
+  dateInput.value = date.toISOString().slice(0,16);
+}
+function dateToTs(){
+  const d = new Date(dateInput.value);
+  if(isNaN(d)) return alert('日期格式错误');
+  tsInput.value = Math.floor(d/1000);
+}
+</script>
+</body>
+</html>
